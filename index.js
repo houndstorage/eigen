@@ -1,3 +1,4 @@
+import "@expo/metro-runtime"
 import { AppRegistry, Platform } from "react-native"
 import { registerRootComponent } from "expo"
 import "expo-asset"
