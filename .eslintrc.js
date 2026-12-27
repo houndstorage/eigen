@@ -35,7 +35,7 @@ module.exports = {
     "no-relative-import-paths",
     "react-hooks",
     "testing-library",
-    "artsy",
+    "eigen-local",
     "local-rules",
   ],
   extends: [
@@ -72,7 +72,7 @@ module.exports = {
     "local-rules/no-palette-icon-imports": ERR,
     "local-rules/no-onpress-in-routerlink": ERR,
     "local-rules/no-status-bar-style-in-navigation-options": ERR,
-    "artsy/no-uselazyloadquery-inside-suspense": ERR,
+    "eigen-local/no-uselazyloadquery-inside-suspense": ERR,
     "import/order": [
       ERR,
       {

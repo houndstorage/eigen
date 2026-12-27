@@ -14024,7 +14024,7 @@ __metadata:
     easy-peasy: "npm:6.1.0"
     eslint: "npm:8.32.0"
     eslint-config-prettier: "npm:8.6.0"
-    eslint-plugin-artsy: "file:./eslint-rules"
+    eslint-plugin-eigen-local: "file:./eslint-rules"
     eslint-plugin-import: "npm:2.27.5"
     eslint-plugin-jest: "npm:27.2.1"
     eslint-plugin-local-rules: "npm:3.0.2"
@@ -14748,10 +14748,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-artsy@file:./eslint-rules::locator=eigen%40workspace%3A.":
+"eslint-plugin-eigen-local@file:./eslint-rules::locator=eigen%40workspace%3A.":
   version: 1.0.0
-  resolution: "eslint-plugin-artsy@file:./eslint-rules#./eslint-rules::hash=3bef76&locator=eigen%40workspace%3A."
-  checksum: 10c0/ae43a47e3125ac39c9706529188416a30cb3a6f1d0674c2a74e52ee988eeb6fbdccaa609fa26cdb56cf571e9029fdbbdef91ddc6e50d407059eed38ca17624e0
+  resolution: "eslint-plugin-eigen-local@file:./eslint-rules#./eslint-rules::hash=575aec&locator=eigen%40workspace%3A."
+  checksum: 10c0/0b4ed93c67203a60d726c56a4011bce337e6cce4c2ab27234f088668b6ae529508b95c98c3e88ccfff801089e255552221f41209b3065d49431286d821c2c343
   languageName: node
   linkType: hard
 

@@ -1,4 +1,4 @@
-// yarn upgrade eslint-plugin-artsy in order to refresh the rule
+// yarn upgrade eslint-plugin-eigen-local in order to refresh the rule
 // restart eslint server
 
 const { ESLintUtils } = require("@typescript-eslint/utils")
