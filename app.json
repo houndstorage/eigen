@@ -1,8 +1,9 @@
 {
-  "appName": "eigen",
+  "appName": "Dune",
   "version": "9.27.0",
   "slug": "eigen",
   "expo": {
+    "name": "Dune",
     "buildCacheProvider": {
       "plugin": "expo-build-disk-cache",
       "options": {
@@ -14,10 +15,12 @@
         }
       }
     },
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "platforms": ["ios", "android", "web"],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./ios/Artsy/Images.xcassets/AppIcon.appiconset/Icon-1024.png"
+    },
     "runtimeVersion": "9.27.0",
     "owner": "artsy_org",
     "extra": {

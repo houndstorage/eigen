@@ -1,0 +1,10 @@
+{
+  "buildCommand": "yarn relay && npx expo export --platform web --max-workers 1",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

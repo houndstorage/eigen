@@ -1,3 +1,4 @@
+import { AppRegistry, Platform } from "react-native"
 import { registerRootComponent } from "expo"
 import "expo-asset"
 
@@ -35,4 +36,12 @@ if (typeof globalThis.ReadableStream === "undefined") {
 
 require("react-native-gesture-handler")
 const { App } = require("./src/app/App")
-export default registerRootComponent(App)
+
+if (Platform.OS === "web") {
+  AppRegistry.registerComponent("main", () => App)
+  AppRegistry.runApplication("main", {
+    rootTag: document.getElementById("root"),
+  })
+} else {
+  registerRootComponent(App)
+}

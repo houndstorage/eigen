@@ -6,6 +6,22 @@
  */
 
 const path = require("path")
+const webModuleAliases = {
+  "@d11/react-native-fast-image": path.resolve(__dirname, "src/app/system/web/FastImage.web.js"),
+  "@invertase/react-native-apple-authentication": path.resolve(
+    __dirname,
+    "src/app/system/web/AppleAuthentication.web.js"
+  ),
+  "@stripe/stripe-react-native": path.resolve(__dirname, "src/app/system/web/Stripe.web.js"),
+  "react-native-web-webview": path.resolve(__dirname, "src/app/system/web/WebView.web.js"),
+  "@rnmapbox/maps": path.resolve(__dirname, "src/app/system/web/Mapbox.web.js"),
+  "@braze/react-native-sdk": path.resolve(__dirname, "src/app/system/web/Braze.web.js"),
+  "@segment/analytics-react-native-plugin-braze": path.resolve(
+    __dirname,
+    "src/app/system/web/SegmentBraze.web.js"
+  ),
+  "react-native-blurhash": path.resolve(__dirname, "src/app/system/web/Blurhash.web.js"),
+}
 const { mergeConfig } = require("@react-native/metro-config")
 const { withRozeniteExpoAtlasPlugin } = require("@rozenite/expo-atlas-plugin")
 const { withRozenite } = require("@rozenite/metro")
@@ -36,6 +52,17 @@ const config = {
 }
 
 const mergedConfig = mergeConfig(getSentryExpoConfig(__dirname), config)
+
+const resolveRequest = mergedConfig.resolver.resolveRequest
+mergedConfig.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (platform === "web" && webModuleAliases[moduleName]) {
+    return { type: "sourceFile", filePath: webModuleAliases[moduleName] }
+  }
+
+  return resolveRequest
+    ? resolveRequest(context, moduleName, platform)
+    : context.resolveRequest(context, moduleName, platform)
+}
 
 module.exports = withRozenite(mergedConfig, {
   enhanceMetroConfig: (config) => withRozeniteExpoAtlasPlugin(config),
