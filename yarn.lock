@@ -80,6 +80,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@artsy/palette-mobile@patch:@artsy/palette-mobile@npm%3A26.2.0#./.yarn/patches/@artsy-palette-mobile-npm-26.2.0-1dbb295a43.patch::locator=eigen%40workspace%3A.":
+  version: 26.2.0
+  resolution: "@artsy/palette-mobile@patch:@artsy/palette-mobile@npm%3A26.2.0#./.yarn/patches/@artsy-palette-mobile-npm-26.2.0-1dbb295a43.patch::version=26.2.0&hash=7faf3d&locator=eigen%40workspace%3A."
+  dependencies:
+    "@artsy/palette-tokens": "npm:7.0.0"
+    "@react-spring/native": "npm:10.0.3"
+    "@styled-system/theme-get": "npm:^5.1.2"
+    events: "npm:3.3.0"
+    react-nanny: "npm:2.15.0"
+    react-native-popover-view: "npm:^6.1.0"
+  peerDependencies:
+    "@d11/react-native-fast-image": "*"
+    react: "*"
+    react-native: "*"
+    react-native-blurhash: "*"
+    react-native-collapsible-tab-view: "*"
+    react-native-haptic-feedback: "*"
+    react-native-linear-gradient: "*"
+    react-native-pager-view: "*"
+    react-native-reanimated: "*"
+    react-native-svg: "*"
+    react-native-worklets: "*"
+    styled-components: ">= 5"
+  checksum: 10c0/fae4bff061f3c51d26732b6f97e0f8ee09aa96a043181fc7733952e9b89626b47a0155e2970476888f730d8f706e0841e12198dd279558117893f26b023b5f04
+  languageName: node
+  linkType: hard
+
 "@artsy/palette-tokens@npm:7.0.0":
   version: 7.0.0
   resolution: "@artsy/palette-tokens@npm:7.0.0"
@@ -13924,7 +13951,7 @@ __metadata:
     "@artsy/changelog": "npm:0.1.0"
     "@artsy/cohesion": "npm:4.430.0"
     "@artsy/icons": "npm:3.87.0"
-    "@artsy/palette-mobile": "npm:26.2.0"
+    "@artsy/palette-mobile": "patch:@artsy/palette-mobile@npm%3A26.2.0#./.yarn/patches/@artsy-palette-mobile-npm-26.2.0-1dbb295a43.patch"
     "@artsy/to-title-case": "npm:1.2.1"
     "@artsy/update-repo": "npm:0.8.3"
     "@babel/core": "npm:7.29.7"

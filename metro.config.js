@@ -14,6 +14,7 @@ const webModuleAliases = {
   ),
   "@stripe/stripe-react-native": path.resolve(__dirname, "src/app/system/web/Stripe.web.js"),
   "react-native-web-webview": path.resolve(__dirname, "src/app/system/web/WebView.web.js"),
+  "react-native-webview": path.resolve(__dirname, "src/app/system/web/WebView.web.js"),
   "@rnmapbox/maps": path.resolve(__dirname, "src/app/system/web/Mapbox.web.js"),
   "@braze/react-native-sdk": path.resolve(__dirname, "src/app/system/web/Braze.web.js"),
   "@segment/analytics-react-native-plugin-braze": path.resolve(
@@ -21,6 +22,21 @@ const webModuleAliases = {
     "src/app/system/web/SegmentBraze.web.js"
   ),
   "react-native-blurhash": path.resolve(__dirname, "src/app/system/web/Blurhash.web.js"),
+  "react-native-keys": path.resolve(__dirname, "src/app/system/web/Keys.web.js"),
+  "react-native-launch-arguments": path.resolve(
+    __dirname,
+    "src/app/system/web/LaunchArguments.web.js"
+  ),
+  "react-native-share": path.resolve(__dirname, "src/app/system/web/Share.web.js"),
+  "react-native-pager-view": path.resolve(__dirname, "src/app/system/web/PagerView.web.js"),
+  "@preeternal/react-native-cookie-manager": path.resolve(
+    __dirname,
+    "src/app/system/web/CookieManager.web.js"
+  ),
+  "react-native-linear-gradient": path.resolve(
+    __dirname,
+    "src/app/system/web/LinearGradient.web.js"
+  ),
 }
 const { mergeConfig } = require("@react-native/metro-config")
 const { withRozeniteExpoAtlasPlugin } = require("@rozenite/expo-atlas-plugin")

@@ -1,0 +1,13 @@
+diff --git a/dist/elements/Input/Input.js b/dist/elements/Input/Input.js
+index 52a42fd42fe1b596ae72074179025020d63c4e11..bd1bc888decb8f4b4d48a25b8802effb119798e2 100644
+--- a/dist/elements/Input/Input.js
++++ b/dist/elements/Input/Input.js
+@@ -135,7 +135,7 @@ exports.Input = (0, react_1.forwardRef)(function (_a, ref) {
+         var _a;
+         /* to make the font work for secure text inputs,
+         see https://github.com/facebook/react-native/issues/30123#issuecomment-711076098 */
+-        (_a = inputRef.current) === null || _a === void 0 ? void 0 : _a.setNativeProps({
++        (_a = inputRef.current) === null || _a === void 0 || typeof _a.setNativeProps !== "function" ? void 0 : _a.setNativeProps({
+             style: { fontFamily: fontFamily },
+         });
+     }, [fontFamily]);

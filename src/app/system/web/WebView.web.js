@@ -11,3 +11,5 @@ export const WebView = React.forwardRef(({ source, style, ...props }, ref) => {
     ...props,
   })
 })
+
+export default WebView

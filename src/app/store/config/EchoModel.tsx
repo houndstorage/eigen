@@ -18,6 +18,7 @@ export interface Echo {
   killedVersions: {
     ios: { [version: string]: { message: string } }
     android: { [version: string]: { message: string } }
+    web?: { [version: string]: { message: string } }
   }
 }
 
@@ -80,7 +81,7 @@ export const getEchoModel = (): EchoModel => ({
     const appVersion = getAppVersion()
     const killedVersions = state.state.killedVersions
 
-    const killedVersion = killedVersions[Platform.OS as keyof Echo["killedVersions"]][appVersion]
+    const killedVersion = killedVersions[Platform.OS as keyof Echo["killedVersions"]]?.[appVersion]
 
     // Check if the current version of the app is killed.
     // If it is, ask the user to update their app!

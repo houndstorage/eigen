@@ -33,7 +33,7 @@ export function useDeepLinks() {
       return
     }
 
-    const subscription = Linking.addListener("url", ({ url }) => {
+    const subscription = Linking.addEventListener("url", ({ url }) => {
       handleDeepLink(url)
     })
 

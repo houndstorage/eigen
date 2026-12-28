@@ -17,5 +17,5 @@ export const echoLaunchJson = (): Echo => ({
   features: [],
   messages: [],
   routes: [],
-  killedVersions: { ios: {}, android: {} },
+  killedVersions: { ios: {}, android: {}, web: {} },
 })
