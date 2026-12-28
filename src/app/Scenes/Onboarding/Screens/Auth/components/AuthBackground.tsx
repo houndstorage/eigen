@@ -1,66 +1,13 @@
-import { Flex, Spacer, Text, useScreenDimensions } from "@artsy/palette-mobile"
-import { AuthContext } from "app/Scenes/Onboarding/Screens/Auth/AuthContext"
-import { ALWAYS_BLACK, ALWAYS_WHITE } from "app/utils/colors"
+import { Flex, useScreenDimensions } from "@artsy/palette-mobile"
 import { MotiView } from "moti"
 import React from "react"
 import { Image } from "react-native"
-import { isTablet } from "react-native-device-info"
-import LinearGradient from "react-native-linear-gradient"
 import { Easing } from "react-native-reanimated"
-import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 export const AuthBackground: React.FC = () => {
-  const { isMounted, isModalExpanded } = AuthContext.useStoreState((state) => state)
-  const safeArea = useSafeAreaInsets()
-
   return (
-    <Flex backgroundColor={ALWAYS_BLACK} height="100%" pt="-200px" pb="-200px">
+    <Flex backgroundColor="transparent" height="100%">
       <AnimatedBackground />
-
-      <Flex alignItems="center" width="100%">
-        <Text mt={safeArea.top} variant="lg" color={ALWAYS_WHITE}>
-          DUNE
-        </Text>
-      </Flex>
-
-      <Flex flex={1} px={2} justifyContent="center" position="relative" top={-safeArea.top * 2}>
-        <MotiView
-          from={{
-            opacity: isModalExpanded ? 1 : 0,
-            translateY: isMounted ? 0 : 20,
-          }}
-          animate={{
-            opacity: isModalExpanded ? 0 : 1,
-            translateY: 0,
-          }}
-          transition={{
-            type: "timing",
-            duration: (() => {
-              if (isModalExpanded) return 200
-              if (isMounted) return 300
-              return 800
-            })(),
-            delay: (() => {
-              if (isModalExpanded) return 0
-              if (isMounted) return 100
-              return 1000
-            })(),
-            easing: isMounted ? Easing.linear : Easing.out(Easing.circle),
-          }}
-        >
-          <Flex maxWidth={isTablet() ? 600 : undefined} gap={isTablet() ? 2 : 1}>
-            <Text variant={isTablet() ? "xxl" : "xl"} color={ALWAYS_WHITE} selectable={false}>
-              Find Inspiration Wherever You Are
-            </Text>
-
-            <Text variant={isTablet() ? "lg" : "sm"} color={ALWAYS_WHITE} selectable={false}>
-              Discover, create, and connect with a Dune experience made for you.
-            </Text>
-          </Flex>
-
-          <Spacer y={2} />
-        </MotiView>
-      </Flex>
     </Flex>
   )
 }
@@ -90,8 +37,6 @@ const AnimatedBackground: React.FC = React.memo(() => {
    * 0 - 15s: viewport zooms-into image and slightly pans to the right
    * 15s - 45s: viewport pans to the bottom-left of the image and slightly zooms-out (and loops)
    *
-   * It also includes a linear gradient so that the text on this screen doesn't blend into the image
-   * and become difficult to read.
    */
 
   return (
@@ -126,22 +71,11 @@ const AnimatedBackground: React.FC = React.memo(() => {
           }}
         >
           <Image
-            source={require("images/WelcomeImage.webp")}
+            source={require("images/8f00fcf8-288b-4f66-ac12-0f2c2ad439ec.jpeg")}
+            resizeMode="cover"
             style={{
               height: screenHeight * IMAGE_SCALE,
               width: screenWidth * IMAGE_SCALE,
-              position: "absolute",
-              left: -screenWidth * IMAGE_OFFSET,
-              top: -screenHeight * IMAGE_OFFSET,
-            }}
-          />
-          <LinearGradient
-            colors={["rgba(0, 0, 0, 0)", `rgba(0, 0, 0, 0.85)`]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
-            style={{
-              width: screenWidth * IMAGE_SCALE,
-              height: screenHeight * IMAGE_SCALE,
               position: "absolute",
               left: -screenWidth * IMAGE_OFFSET,
               top: -screenHeight * IMAGE_OFFSET,

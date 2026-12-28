@@ -70,6 +70,11 @@ interface GoogleOAuthParams {
   oauthMode: "accessToken"
   accessToken: string
 }
+interface GoogleOAuthSession {
+  accessToken: string
+  email: string
+  name: string
+}
 interface AppleOAuthParams {
   oauthProvider: "apple"
   oauthMode: "idToken"
@@ -162,7 +167,13 @@ export interface AuthModel {
     GlobalStoreModel,
     Promise<AuthPromiseResolveType>
   >
-  authGoogle2: Thunk<this, undefined, {}, GlobalStoreModel, Promise<AuthPromiseResolveType>>
+  authGoogle2: Thunk<
+    this,
+    GoogleOAuthSession | undefined,
+    {},
+    GlobalStoreModel,
+    Promise<AuthPromiseResolveType>
+  >
   authApple: Thunk<
     this,
     { agreedToReceiveEmails?: boolean; onSignIn?: () => void },
@@ -744,29 +755,31 @@ export const getAuthModel = (): AuthModel => ({
       }
     })
   }),
-  authGoogle2: thunk(async (actions) => {
+  authGoogle2: thunk(async (actions, oauthSession) => {
     // TODO: replace authGoogle once we are sure that authGoogle2 is working fine
     // eslint-disable-next-line no-async-promise-executor
     return await new Promise<AuthPromiseResolveType>(async (resolve, reject) => {
       try {
-        if (!(await GoogleSignin.hasPlayServices())) {
+        if (!oauthSession && !(await GoogleSignin.hasPlayServices())) {
           reject(new AuthError("Play services are not available."))
           return
         }
 
-        const userInfo = await GoogleSignin.signIn()
+        const userInfo = oauthSession ? undefined : await GoogleSignin.signIn()
 
-        if (userInfo.type === "cancelled") {
+        if (userInfo?.type === "cancelled") {
           reject(new AuthError(statusCodes.SIGN_IN_CANCELLED))
           return
         }
 
-        const accessToken = (await GoogleSignin.getTokens()).accessToken
+        const accessToken =
+          oauthSession?.accessToken ?? (await GoogleSignin.getTokens()).accessToken
+        const googleUser = oauthSession ?? userInfo?.data.user
 
-        const resultGravitySignUp = userInfo.data.user.name
+        const resultGravitySignUp = googleUser?.name
           ? await actions.signUp({
-              email: userInfo.data.user.email,
-              name: userInfo.data.user.name,
+              email: googleUser.email,
+              name: googleUser.name,
               oauthMode: "accessToken",
               accessToken,
               oauthProvider: "google",

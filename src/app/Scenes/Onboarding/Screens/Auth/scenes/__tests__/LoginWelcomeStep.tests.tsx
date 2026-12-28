@@ -6,14 +6,22 @@ import { renderWithWrappers } from "app/utils/tests/renderWithWrappers"
 
 jest.mock("app/utils/auth/supabase", () => ({
   signInWithDuneGoogle: jest.fn(),
+  supabase: {
+    auth: {
+      onAuthStateChange: jest.fn(() => ({
+        data: { subscription: { unsubscribe: jest.fn() } },
+      })),
+      getSession: jest.fn().mockResolvedValue({ data: { session: null }, error: null }),
+      signOut: jest.fn().mockResolvedValue({ error: null }),
+    },
+  },
 }))
-jest.mock("app/Components/Modals/LoadingModal", () => () => null)
 jest.mock("app/store/GlobalStore", () => ({
   GlobalStore: {
-    useAppState: () => false,
     actions: {
       auth: {
         setSessionState: jest.fn(),
+        authGoogle2: jest.fn().mockResolvedValue({ success: true }),
       },
     },
   },

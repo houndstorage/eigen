@@ -1,53 +1,152 @@
 import { GoogleIcon } from "@artsy/icons/native"
-import { Button, DEFAULT_ICON_SIZE, Flex, LinkText, Spacer, Text } from "@artsy/palette-mobile"
+import { DEFAULT_ICON_SIZE, Flex, LinkText, Spacer, Text, Touchable } from "@artsy/palette-mobile"
 import { NavigationProp, useNavigation } from "@react-navigation/native"
-import LoadingModal from "app/Components/Modals/LoadingModal"
+import { type Session } from "@supabase/supabase-js"
 import { GlobalStore } from "app/store/GlobalStore"
-import { signInWithDuneGoogle } from "app/utils/auth/supabase"
-import React, { useState } from "react"
+import { signInWithDuneGoogle, supabase } from "app/utils/auth/supabase"
+import { ALWAYS_WHITE } from "app/utils/colors"
+import React, { useCallback, useEffect, useRef, useState } from "react"
+import { ActivityIndicator, Alert } from "react-native"
 import type { OnboardingNavigationStack } from "app/Scenes/Onboarding/Screens/Onboarding"
 
 export const LoginWelcomeStep: React.FC = () => {
   const [isSigningIn, setIsSigningIn] = useState(false)
   const navigation = useNavigation<NavigationProp<OnboardingNavigationStack>>()
-  const isLoading = GlobalStore.useAppState((state) => state.auth.sessionState.isLoading)
+  const isProcessingSession = useRef(false)
+  const completedSessionUser = useRef<string | null>(null)
+  const isMounted = useRef(true)
 
-  const handleGoogleSignIn = async () => {
+  const finishGoogleSignIn = useCallback(async (session: Session | null) => {
+    if (
+      !session ||
+      isProcessingSession.current ||
+      completedSessionUser.current === session.user.id
+    ) {
+      return
+    }
+
+    const accessToken = session.provider_token
+    const email = session.user.email
+    const userMetadata = session.user.user_metadata
+    const name =
+      typeof userMetadata.full_name === "string"
+        ? userMetadata.full_name
+        : typeof userMetadata.name === "string"
+          ? userMetadata.name
+          : ""
+
+    if (!accessToken || !email || !name) {
+      Alert.alert(
+        "Google sign-in could not be completed",
+        "Your Google profile did not provide the information needed to finish signing in."
+      )
+      return
+    }
+
+    isProcessingSession.current = true
     setIsSigningIn(true)
     GlobalStore.actions.auth.setSessionState({ isLoading: true })
     try {
+      await GlobalStore.actions.auth.authGoogle2({ accessToken, email, name })
+      completedSessionUser.current = session.user.id
+      const { error } = await supabase.auth.signOut()
+      if (error) {
+        Alert.alert(
+          "You’re signed in",
+          "Dune could not clear the temporary Google sign-in session. Please sign out before switching accounts."
+        )
+      }
+    } catch (error) {
+      Alert.alert(
+        "Google sign-in failed",
+        error instanceof Error ? error.message : "Please try again."
+      )
+    } finally {
+      isProcessingSession.current = false
+      if (isMounted.current) setIsSigningIn(false)
+      GlobalStore.actions.auth.setSessionState({ isLoading: false })
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    isMounted.current = true
+    const processSession = (session: Parameters<typeof finishGoogleSignIn>[0]) => {
+      if (active) {
+        setTimeout(() => {
+          if (active) void finishGoogleSignIn(session)
+        }, 0)
+      }
+    }
+
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      processSession(session)
+    })
+    void supabase.auth.getSession().then(({ data: sessionData, error }) => {
+      if (!active) return
+      if (error) {
+        Alert.alert("Could not restore sign-in", error.message)
+        return
+      }
+      processSession(sessionData.session)
+    })
+
+    return () => {
+      active = false
+      isMounted.current = false
+      data.subscription.unsubscribe()
+    }
+  }, [finishGoogleSignIn])
+
+  const handleGoogleSignIn = async () => {
+    setIsSigningIn(true)
+    try {
       await signInWithDuneGoogle()
     } catch (error) {
-      console.error("Dune Google sign-in failed", error)
+      Alert.alert(
+        "Google sign-in failed",
+        error instanceof Error ? error.message : "Please try again."
+      )
     } finally {
       setIsSigningIn(false)
-      GlobalStore.actions.auth.setSessionState({ isLoading: false })
     }
   }
 
   return (
     <Flex p={2}>
-      <LoadingModal isVisible={isLoading} dark />
-      <Text variant="sm-display" textAlign="center">
-        Continue with Google
-      </Text>
-      <Spacer y={2} />
-      <Button
-        block
-        width="100%"
-        onPress={handleGoogleSignIn}
-        loading={isSigningIn}
+      <Touchable
+        accessibilityRole="button"
         accessibilityHint="Sign in with Google"
         accessibilityLabel="Continue with Google"
-        icon={<GoogleIcon width={DEFAULT_ICON_SIZE} height={DEFAULT_ICON_SIZE} />}
+        disabled={isSigningIn}
+        onPress={handleGoogleSignIn}
       >
-        Continue with Google
-      </Button>
-      <Spacer y={2} />
-      <Text variant="xxs" color="mono60" textAlign="center">
+        <Flex
+          minHeight={54}
+          px={3}
+          borderRadius={999}
+          backgroundColor="mono0"
+          flexDirection="row"
+          alignItems="center"
+          justifyContent="center"
+          gap={1}
+        >
+          {isSigningIn ? (
+            <ActivityIndicator />
+          ) : (
+            <GoogleIcon width={DEFAULT_ICON_SIZE} height={DEFAULT_ICON_SIZE} />
+          )}
+          <Text variant="sm-display" color="mono100">
+            Continue with Google
+          </Text>
+        </Flex>
+      </Touchable>
+      <Spacer y={1} />
+      <Text variant="xxs" color={ALWAYS_WHITE} textAlign="center">
         By continuing, you agree to Dune&apos;s{" "}
         <LinkText
           variant="xxs"
+          color={ALWAYS_WHITE}
           onPress={() => navigation.navigate("OnboardingWebView", { url: "/terms" })}
         >
           Terms and Conditions
@@ -55,6 +154,7 @@ export const LoginWelcomeStep: React.FC = () => {
         and{" "}
         <LinkText
           variant="xxs"
+          color={ALWAYS_WHITE}
           onPress={() => navigation.navigate("OnboardingWebView", { url: "/privacy" })}
         >
           Privacy Policy

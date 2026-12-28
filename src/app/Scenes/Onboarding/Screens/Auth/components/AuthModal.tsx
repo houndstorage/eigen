@@ -25,6 +25,7 @@ export const AuthModal: React.FC<React.PropsWithChildren> = ({ children }) => {
   const { height: screenHeight } = useScreenDimensions()
 
   const { isModalExpanded, isMounted, currentScreen } = AuthContext.useStoreState((state) => state)
+  const isWelcomeScreen = currentScreen?.name === "LoginWelcomeStep"
 
   const { color, space } = useTheme()
   const insets = useSafeAreaInsets()
@@ -45,8 +46,10 @@ export const AuthModal: React.FC<React.PropsWithChildren> = ({ children }) => {
       return HEIGHT[currentScreen?.name ?? "LoginWelcomeStep"]
     }
 
+    if (isWelcomeScreen) return 150
+
     return HEIGHT.collapsed
-  }, [currentScreen, screenHeight])
+  }, [currentScreen, isWelcomeScreen, isModalExpanded])
 
   const translateY = useMemo(() => {
     // Position the modal in the center of the screen, minus some padding
@@ -55,7 +58,7 @@ export const AuthModal: React.FC<React.PropsWithChildren> = ({ children }) => {
     }
 
     return screenHeight - height - insets.bottom
-  }, [isModalExpanded, height, screenHeight])
+  }, [isModalExpanded, height, screenHeight, insets.bottom, insets.top, space])
 
   return (
     <Box flex={1} height="100%">
@@ -74,9 +77,9 @@ export const AuthModal: React.FC<React.PropsWithChildren> = ({ children }) => {
         }}
         style={{
           width: "100%",
-          backgroundColor: color("mono0"),
-          borderRadius: space(1),
-          overflow: "hidden",
+          backgroundColor: isWelcomeScreen ? "transparent" : color("mono0"),
+          borderRadius: isWelcomeScreen ? 0 : space(1),
+          overflow: isWelcomeScreen ? "visible" : "hidden",
           position: "relative",
           ...(!!environmentColor && { borderTopWidth: 2, borderTopColor: color(environmentColor) }),
         }}

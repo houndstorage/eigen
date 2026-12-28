@@ -1236,6 +1236,27 @@ describe("AuthModel", () => {
       })
     })
 
+    it("uses a Google access token from Supabase without opening the native Google flow", async () => {
+      GlobalStore.actions.auth.signUp = jest.fn(() => ({ success: true })) as any
+
+      await GlobalStore.actions.auth.authGoogle2({
+        accessToken: "supabase-google-token",
+        email: "googleEmail@gmail.com",
+        name: "name from Google",
+      })
+
+      expect(mockHasPlayServices).not.toHaveBeenCalled()
+      expect(mockGoogleSignIn).not.toHaveBeenCalled()
+      expect(GlobalStore.actions.auth.signUp).toHaveBeenCalledWith({
+        email: "googleEmail@gmail.com",
+        name: "name from Google",
+        accessToken: "supabase-google-token",
+        oauthProvider: "google",
+        oauthMode: "accessToken",
+        agreedToReceiveEmails: true,
+      })
+    })
+
     it("throws an error if sign up fails", async () => {
       GlobalStore.actions.auth.signUp = jest.fn(() => ({
         success: false,
