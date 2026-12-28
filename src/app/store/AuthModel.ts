@@ -75,6 +75,12 @@ interface GoogleOAuthSession {
   email: string
   name: string
 }
+interface DuneAppSession {
+  id: string
+  email: string
+  accessToken: string
+  expiresAt?: string | null
+}
 interface AppleOAuthParams {
   oauthProvider: "apple"
   oauthMode: "idToken"
@@ -174,6 +180,7 @@ export interface AuthModel {
     GlobalStoreModel,
     Promise<AuthPromiseResolveType>
   >
+  signInFromDuneSession: Thunk<this, DuneAppSession>
   authApple: Thunk<
     this,
     { agreedToReceiveEmails?: boolean; onSignIn?: () => void },
@@ -876,6 +883,20 @@ export const getAuthModel = (): AuthModel => ({
       }
     })
   }),
+  signInFromDuneSession: thunk((actions, session) => {
+    actions.setSessionState({
+      isUserIdentified: false,
+    })
+    actions.setState({
+      userAccessToken: session.accessToken,
+      userAccessTokenExpiresIn:
+        session.expiresAt ?? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      userID: session.id,
+      userEmail: session.email,
+    })
+    GlobalStore.actions.onboarding.setOnboardingState("complete")
+    actions.identifyUser()
+  }),
   authApple: thunk(async (actions, { agreedToReceiveEmails, onSignIn }) => {
     // eslint-disable-next-line no-async-promise-executor
     return await new Promise<AuthPromiseResolveType>(async (resolve, reject) => {
@@ -1091,6 +1112,9 @@ export const getAuthModel = (): AuthModel => ({
     await Promise.all([
       Platform.OS === "ios"
         ? await LegacyNativeModules.ArtsyNativeModule.clearUserData()
+        : Promise.resolve(),
+      Platform.OS === "web"
+        ? import("app/utils/auth/supabase").then(({ supabase }) => supabase.auth.signOut())
         : Promise.resolve(),
       __DEV__ && (await clearNavState()),
       await signOutGoogle(),

@@ -3,10 +3,10 @@ import { DEFAULT_ICON_SIZE, Flex, LinkText, Spacer, Text, Touchable } from "@art
 import { NavigationProp, useNavigation } from "@react-navigation/native"
 import { type Session } from "@supabase/supabase-js"
 import { GlobalStore } from "app/store/GlobalStore"
-import { signInWithDuneGoogle, supabase } from "app/utils/auth/supabase"
+import { signInWithDuneGoogle, supabase, takeDuneWebAuthRedirect } from "app/utils/auth/supabase"
 import { ALWAYS_WHITE } from "app/utils/colors"
 import React, { useCallback, useEffect, useRef, useState } from "react"
-import { ActivityIndicator, Alert } from "react-native"
+import { ActivityIndicator, Alert, Platform } from "react-native"
 import type { OnboardingNavigationStack } from "app/Scenes/Onboarding/Screens/Onboarding"
 
 export const LoginWelcomeStep: React.FC = () => {
@@ -25,7 +25,7 @@ export const LoginWelcomeStep: React.FC = () => {
       return
     }
 
-    const accessToken = session.provider_token
+    const providerToken = session.provider_token
     const email = session.user.email
     const userMetadata = session.user.user_metadata
     const name =
@@ -35,27 +35,57 @@ export const LoginWelcomeStep: React.FC = () => {
           ? userMetadata.name
           : ""
 
-    if (!accessToken || !email || !name) {
-      Alert.alert(
-        "Google sign-in could not be completed",
-        "Your Google profile did not provide the information needed to finish signing in."
-      )
-      return
+    const enterAppFromGoogle = async () => {
+      if (!email) {
+        Alert.alert(
+          "Google sign-in could not be completed",
+          "Your Google profile did not provide the information needed to finish signing in."
+        )
+        return false
+      }
+
+      await GlobalStore.actions.auth.signInFromDuneSession({
+        id: session.user.id,
+        email,
+        accessToken: providerToken || session.access_token,
+        expiresAt: session.expires_at ? new Date(session.expires_at * 1000).toISOString() : null,
+      })
+      return true
     }
 
     isProcessingSession.current = true
     setIsSigningIn(true)
     GlobalStore.actions.auth.setSessionState({ isLoading: true })
     try {
-      await GlobalStore.actions.auth.authGoogle2({ accessToken, email, name })
-      completedSessionUser.current = session.user.id
-      const { error } = await supabase.auth.signOut()
-      if (error) {
-        Alert.alert(
-          "You’re signed in",
-          "Dune could not clear the temporary Google sign-in session. Please sign out before switching accounts."
-        )
+      if (providerToken && email && name) {
+        try {
+          await GlobalStore.actions.auth.authGoogle2({ accessToken: providerToken, email, name })
+          completedSessionUser.current = session.user.id
+          const { error } = await supabase.auth.signOut()
+          if (error) {
+            Alert.alert(
+              "You’re signed in",
+              "Dune could not clear the temporary Google sign-in session. Please sign out before switching accounts."
+            )
+          }
+          return
+        } catch (error) {
+          // The website has no Artsy client keys, so Gravity cannot finish sign-in.
+          // Open the app from the Google account instead of leaving the user on this screen.
+          if (Platform.OS !== "web") throw error
+        }
       }
+
+      if (Platform.OS === "web") {
+        const entered = await enterAppFromGoogle()
+        if (entered) completedSessionUser.current = session.user.id
+        return
+      }
+
+      Alert.alert(
+        "Google sign-in could not be completed",
+        "Your Google profile did not provide the information needed to finish signing in."
+      )
     } catch (error) {
       Alert.alert(
         "Google sign-in failed",
@@ -89,6 +119,14 @@ export const LoginWelcomeStep: React.FC = () => {
         return
       }
       processSession(sessionData.session)
+    })
+    void Promise.resolve(takeDuneWebAuthRedirect()).then((captured) => {
+      if (!active || !captured) return
+      if (captured.error) {
+        Alert.alert("Google sign-in failed", captured.error.message)
+        return
+      }
+      processSession(captured.session)
     })
 
     return () => {
@@ -143,7 +181,7 @@ export const LoginWelcomeStep: React.FC = () => {
       </Touchable>
       <Spacer y={1} />
       <Text variant="xxs" color={ALWAYS_WHITE} textAlign="center">
-        By continuing, you agree to Dune&apos;s{" "}
+        By continuing, you agree to Dune's{" "}
         <LinkText
           variant="xxs"
           color={ALWAYS_WHITE}

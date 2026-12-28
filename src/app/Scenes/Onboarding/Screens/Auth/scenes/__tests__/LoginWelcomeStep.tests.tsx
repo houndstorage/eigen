@@ -6,6 +6,7 @@ import { renderWithWrappers } from "app/utils/tests/renderWithWrappers"
 
 jest.mock("app/utils/auth/supabase", () => ({
   signInWithDuneGoogle: jest.fn(),
+  takeDuneWebAuthRedirect: jest.fn().mockResolvedValue(null),
   supabase: {
     auth: {
       onAuthStateChange: jest.fn(() => ({
@@ -22,6 +23,7 @@ jest.mock("app/store/GlobalStore", () => ({
       auth: {
         setSessionState: jest.fn(),
         authGoogle2: jest.fn().mockResolvedValue({ success: true }),
+        signInFromDuneSession: jest.fn(),
       },
     },
   },
