@@ -10,7 +10,8 @@ import {
 } from "app/Navigation/AuthenticatedRoutes/Tabs"
 import { internal_navigationRef } from "app/Navigation/navigationRef"
 import { useNavigationTheme } from "app/Navigation/useNavigationTheme"
-import { OnboardingWelcomeScreens } from "app/Scenes/Onboarding/Screens/Onboarding"
+// Temporarily disabled for production guest access; preserve for easy restoration.
+// import { OnboardingWelcomeScreens } from "app/Scenes/Onboarding/Screens/Onboarding"
 import { GlobalStore } from "app/store/GlobalStore"
 import { setSentryRouteTag } from "app/system/errorReporting/sentryTags"
 import { navigationInstrumentation } from "app/system/errorReporting/setupSentry"
@@ -32,7 +33,8 @@ export const Navigation = () => {
 
   useReactNavigationDevTools({ ref: internal_navigationRef })
 
-  const isLoggedIn = GlobalStore.useAppState((state) => state.auth.userID)
+  // Temporarily bypassed so logged-out visitors can enter the app tabs in production.
+  // const isLoggedIn = GlobalStore.useAppState((state) => state.auth.userID)
 
   const theme = useNavigationTheme()
 
@@ -118,8 +120,10 @@ export const Navigation = () => {
         }
       }}
     >
-      {!isLoggedIn && <OnboardingWelcomeScreens />}
-      {!!isLoggedIn && <AuthenticatedRoutes />}
+      {/* Previous sign-in gate retained in comments for later restoration. */}
+      {/* {!isLoggedIn && <OnboardingWelcomeScreens />} */}
+      {/* {!!isLoggedIn && <AuthenticatedRoutes />} */}
+      <AuthenticatedRoutes />
     </NavigationContainer>
   )
 }
