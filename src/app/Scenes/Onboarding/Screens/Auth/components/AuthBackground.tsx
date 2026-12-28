@@ -1,4 +1,3 @@
-import { ArtsyLogoIcon } from "@artsy/icons/native"
 import { Flex, Spacer, Text, useScreenDimensions } from "@artsy/palette-mobile"
 import { AuthContext } from "app/Scenes/Onboarding/Screens/Auth/AuthContext"
 import { ALWAYS_BLACK, ALWAYS_WHITE } from "app/utils/colors"
@@ -19,7 +18,9 @@ export const AuthBackground: React.FC = () => {
       <AnimatedBackground />
 
       <Flex alignItems="center" width="100%">
-        <ArtsyLogoIcon height={25} width={75} mt={safeArea.top} fill={ALWAYS_WHITE} />
+        <Text mt={safeArea.top} variant="lg" color={ALWAYS_WHITE}>
+          DUNE
+        </Text>
       </Flex>
 
       <Flex flex={1} px={2} justifyContent="center" position="relative" top={-safeArea.top * 2}>
@@ -49,12 +50,11 @@ export const AuthBackground: React.FC = () => {
         >
           <Flex maxWidth={isTablet() ? 600 : undefined} gap={isTablet() ? 2 : 1}>
             <Text variant={isTablet() ? "xxl" : "xl"} color={ALWAYS_WHITE} selectable={false}>
-              Discover and Buy Art That Moves You
+              Find Inspiration Wherever You Are
             </Text>
 
             <Text variant={isTablet() ? "lg" : "sm"} color={ALWAYS_WHITE} selectable={false}>
-              Your personalized guide to fresh artworks and the latest stories—and the easiest way
-              to buy art you love.
+              Discover, create, and connect with a Dune experience made for you.
             </Text>
           </Flex>
 

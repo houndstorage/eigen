@@ -4,6 +4,7 @@
   "slug": "eigen",
   "expo": {
     "name": "Dune",
+    "scheme": "dune",
     "buildCacheProvider": {
       "plugin": "expo-build-disk-cache",
       "options": {
@@ -24,6 +25,8 @@
     "runtimeVersion": "9.27.0",
     "owner": "artsy_org",
     "extra": {
+      "supabaseUrl": "https://bkyjmxprjolepokyusfx.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJreWpteHByam9sZXBva3l1c2Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQwMTcsImV4cCI6MjA4MzcxMDAxN30.0zByQ4q56hERwkk7gAKxdhSpIQfyhlrbeuY-X8jO2UI",
       "eas": {
         "projectId": "39b092dc-effa-4d59-a530-85107bdfd668"
       }
