@@ -1,5 +1,4 @@
-import { ArtsyLogoIcon } from "@artsy/icons/native"
-import { Box, Color } from "@artsy/palette-mobile"
+import { Box, Color, Text } from "@artsy/palette-mobile"
 import { ALWAYS_WHITE } from "app/utils/colors"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
@@ -11,7 +10,9 @@ export const Logo: React.FC<LogoProps> = ({ fill = ALWAYS_WHITE }) => {
   const { top } = useSafeAreaInsets()
   return (
     <Box position="absolute" top={`${top}px`} left={0} right={0} alignItems="center">
-      <ArtsyLogoIcon height={25} width={75} fill={fill} />
+      <Text color={fill} variant="lg" style={{ fontWeight: "700", letterSpacing: 4 }}>
+        DUNE
+      </Text>
     </Box>
   )
 }
