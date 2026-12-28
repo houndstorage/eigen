@@ -158,7 +158,6 @@ export const artsyDotNetRoutes = defineRoutes([
     path: "/art-assistant",
     name: "ArtAssistant",
     options: {
-      hidesBottomTabs: true,
       screenOptions: {
         headerShown: false,
       },

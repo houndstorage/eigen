@@ -1,7 +1,7 @@
 import { OwnerType, TappedTabBarArgs } from "@artsy/cohesion"
 import { BottomTabType } from "./BottomTabType"
 
-export type BottomTabRoute = "/" | "/search" | "/inbox" | "/favorites" | "/my-profile"
+export type BottomTabRoute = "/" | "/search" | "/art-assistant" | "/favorites" | "/my-profile"
 
 export const bottomTabsConfig: {
   [k in BottomTabType]: {
@@ -22,9 +22,9 @@ export const bottomTabsConfig: {
     name: "Search",
   },
   inbox: {
-    route: "/inbox",
+    route: "/art-assistant",
     analyticsDescription: OwnerType.inbox,
-    name: "Inbox",
+    name: "AI",
   },
   favorites: {
     route: "/favorites",

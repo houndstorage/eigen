@@ -28,23 +28,16 @@ export const ArtAssistantEmptyState: React.FC<ArtAssistantEmptyStateProps> = ({
           height={EMPTY_STATE_ICON_SIZE}
         />
         <Text variant="sm" color="mono60" ml={0.5}>
-          Art Assistant
+          Dune AI
         </Text>
-
-        <Flex backgroundColor="blue100" borderRadius={15} mb={1} ml={0.5} px={1} py={0.5}>
-          <Text variant="xxs" color="mono0">
-            Beta
-          </Text>
-        </Flex>
       </Flex>
 
       <Text variant="lg" textAlign="center" mt={2}>
-        What are you looking for?
+        What can I help you with?
       </Text>
 
       <Text variant="sm" color="mono60" textAlign="center" mt={1} mb={2}>
-        Describe it the way you'd describe it to a friend — medium, mood, color, budget. I'll do the
-        filtering.
+        Ask Dune anything. Get help with your work, research, ideas, and everyday tasks.
       </Text>
 
       <Flex gap={1}>

@@ -324,7 +324,7 @@ const ArtAssistantContent: React.FC<ArtAssistantProps> = ({
           hideLeftElements={messages.length === 0}
           leftElements={
             <Button
-              accessibilityLabel="Start a new chat"
+              accessibilityLabel="Start a new Dune AI chat"
               icon={<EditIcon />}
               onPress={handleOpenNewChatDialog}
               size="small"
@@ -335,7 +335,7 @@ const ArtAssistantContent: React.FC<ArtAssistantProps> = ({
           }
           rightElements={
             <Touchable
-              accessibilityLabel="Close Art Assistant"
+              accessibilityLabel="Close Dune AI"
               accessibilityRole="button"
               hitSlop={DEFAULT_HIT_SLOP}
               onPress={() => onClose()}
@@ -346,7 +346,8 @@ const ArtAssistantContent: React.FC<ArtAssistantProps> = ({
           }
         />
 
-        <KeyboardAvoidingContainer
+        <Flex flex={1} style={{ width: "100%", maxWidth: 960, alignSelf: "center" }}>
+          <KeyboardAvoidingContainer
           automaticOffset
           keyboardVerticalOffset={-bottom}
           testID="art-assistant-layout"
@@ -469,7 +470,7 @@ const ArtAssistantContent: React.FC<ArtAssistantProps> = ({
                 canSend={canSend}
                 // The transcript owns the text while listening, so typing would be overwritten.
                 editable={!isListening}
-                inputAccessibilityLabel="Art Assistant prompt"
+                inputAccessibilityLabel="Dune AI prompt"
                 inputRef={composerInputRef}
                 isExpanded={isComposerExpanded}
                 isFocused={isComposerFocused}
@@ -492,7 +493,7 @@ const ArtAssistantContent: React.FC<ArtAssistantProps> = ({
                 onChangeText={setPrompt}
                 onFocus={() => setIsComposerFocused(true)}
                 onSend={handleSend}
-                placeholder={isListening ? "Listening..." : "Tell us what you’d like..."}
+                placeholder={isListening ? "Listening..." : "Ask Dune AI anything..."}
                 placeholderTextColor={color("mono60")}
                 testID="art-assistant-composer-input-container"
                 trailingActions={
@@ -510,7 +511,8 @@ const ArtAssistantContent: React.FC<ArtAssistantProps> = ({
               />
             </Flex>
           </Touchable>
-        </KeyboardAvoidingContainer>
+          </KeyboardAvoidingContainer>
+        </Flex>
 
         <Dialog
           detail="Your current chat will be lost."
@@ -539,7 +541,7 @@ export const ArtAssistant: React.FC<ArtAssistantProps> = (props) => {
     return (
       <NotFoundFailureView
         title="Not available in your region"
-        text="Art Assistant isn’t available in your region."
+        text="Dune AI isn’t available in your region."
       />
     )
   }

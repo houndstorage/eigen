@@ -5,7 +5,7 @@ import { internal_navigationRef } from "app/Navigation/navigationRef"
 import { moduleDefinitions } from "app/Navigation/utils/moduleDefinitions"
 import { MotiView } from "moti"
 import { memo, useEffect } from "react"
-import { StyleProp, ViewStyle } from "react-native"
+import { Platform, StyleProp, ViewStyle } from "react-native"
 import { useAnimatedStyle, useSharedValue } from "react-native-reanimated"
 import type { AppModule } from "app/Navigation/routes"
 
@@ -49,7 +49,18 @@ export const ScreenWrapper: React.FC<React.PropsWithChildren<ScreenWrapperProps>
 
     return (
       <RetryErrorBoundary>
-        <MotiView style={animatedStyles as StyleProp<ViewStyle>}>{children}</MotiView>
+        <MotiView
+          style={[
+            animatedStyles as StyleProp<ViewStyle>,
+            {
+              width: "100%",
+              maxWidth: Platform.OS === "web" ? 1440 : undefined,
+              alignSelf: "center",
+            },
+          ]}
+        >
+          {children}
+        </MotiView>
       </RetryErrorBoundary>
     )
   }

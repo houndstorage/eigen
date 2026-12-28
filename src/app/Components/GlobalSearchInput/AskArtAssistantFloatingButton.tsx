@@ -37,7 +37,7 @@ interface AskArtAssistantFloatingButtonProps {
 }
 
 /**
- * Opens Art Assistant with the user's search query. Floats at the bottom of its container and
+ * Opens Dune AI with the user's search query. Floats at the bottom of its container and
  * rides on top of the keyboard while it's open, so render it last, over the results.
  *
  * Keep it mounted while the query is empty. It measures where to float as soon as it mounts, and
@@ -150,7 +150,7 @@ export const AskArtAssistantFloatingButton: React.FC<AskArtAssistantFloatingButt
             >
               <Flex px={2} pb={1}>
                 <Touchable
-                  accessibilityLabel={`Ask Art Assistant about ${quotedQuery}`}
+                  accessibilityLabel={`Ask Dune AI about ${quotedQuery}`}
                   accessibilityRole="button"
                   haptic="impactLight"
                   onPress={handlePress}
@@ -173,7 +173,7 @@ export const AskArtAssistantFloatingButton: React.FC<AskArtAssistantFloatingButt
                     <SparklesMessageIcon fill="blue100" width={24} height={24} />
 
                     <Flex flex={1} flexDirection={isLongQuery ? "column" : "row"}>
-                      <Text variant="xs">Ask Art Assistant about{isLongQuery ? "" : " "}</Text>
+                      <Text variant="xs">Ask Dune AI about{isLongQuery ? "" : " "}</Text>
 
                       {/* Cuts the query short, but keeps the closing quote */}
                       <Flex flexDirection="row" flexShrink={1}>

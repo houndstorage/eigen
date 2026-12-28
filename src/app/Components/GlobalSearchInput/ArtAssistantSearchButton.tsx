@@ -18,7 +18,7 @@ export const ArtAssistantSearchButton: React.FC<ArtAssistantSearchButtonProps> =
 }) => {
   return (
     <Touchable
-      accessibilityLabel="Open Art Assistant"
+      accessibilityLabel="Open Dune AI"
       accessibilityRole="button"
       hitSlop={ICON_HIT_SLOP}
       haptic="impactLight"

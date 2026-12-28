@@ -2,7 +2,7 @@
   "name": "eigen",
   "version": "1.21.52",
   "license": "MIT",
-  "description": "Artsy mobile app.",
+  "description": "Dune cross-platform mobile and web app.",
   "engines": {
     "node": "24.x",
     "yarn": "4.18.1"
@@ -45,7 +45,7 @@
     "navigate-to-route": "./scripts/utils/navigate-to-route",
     "navigate-to-route-android": "./scripts/utils/navigate-to-route-android",
     "latest-remote-fingerprint": "./scripts/utils/latest-remote-fingerprint",
-    "init-metaflags": "jq -Rn '{ }' | sponge metaflags.json",
+    "init-metaflags": "node -e \"require('fs').writeFileSync('metaflags.json', '{}')\"",
     "install:all": "./scripts/setup/install",
     "ios:no-cache": "react-native run-ios --udid=\"$(xcrun simctl list | awk -F'[()]' '/(Booted)/ { print $2 }')\"",
     "ios": "WITH_ROZENITE=true bundle exec npx expo run:ios",

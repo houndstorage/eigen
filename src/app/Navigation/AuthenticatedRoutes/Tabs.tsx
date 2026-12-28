@@ -111,8 +111,11 @@ const AppTabs: React.FC = () => {
           headerShown: false,
           tabBarStyle: {
             animate: true,
-            position: "absolute",
+            position: Platform.OS === "web" ? "relative" : "absolute",
             height: BOTTOM_TABS_HEIGHT + insets.bottom,
+            width: "100%",
+            maxWidth: Platform.OS === "web" ? 1440 : undefined,
+            alignSelf: "center",
 
             ...environmentTabBarStyle,
           },

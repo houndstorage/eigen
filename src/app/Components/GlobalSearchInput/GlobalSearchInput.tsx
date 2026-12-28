@@ -78,7 +78,7 @@ export const GlobalSearchInput = forwardRef<GlobalSearchInput, GlobalSearchInput
           >
             <Flex pointerEvents="none">
               <RoundSearchInput
-                placeholder="Search Artsy"
+                placeholder="Search Dune"
                 accessibilityHint="Search artists, artworks, galleries etc."
                 accessibilityLabel="Search artists, artworks, galleries etc."
                 maxLength={55}

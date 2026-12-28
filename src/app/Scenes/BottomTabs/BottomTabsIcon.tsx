@@ -1,3 +1,4 @@
+import { SparklesMessageIcon } from "@artsy/icons/native"
 import { useColor } from "@artsy/palette-mobile"
 import { PixelRatio } from "react-native"
 import Svg, { Path } from "react-native-svg"
@@ -11,6 +12,10 @@ export const BottomTabsIcon: React.FC<{ tab: BottomTabType; state: "active" | "i
   state,
 }) => {
   const color = useColor()
+
+  if (tab === "inbox") {
+    return <SparklesMessageIcon fill={color("mono100")} width={ICON_WIDTH} height={ICON_HEIGHT} />
+  }
 
   const ICONS: Record<BottomTabType, { active: React.JSX.Element; inactive: React.JSX.Element }> = {
     home: {
